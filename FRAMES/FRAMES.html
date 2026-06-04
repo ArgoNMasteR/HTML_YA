@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>frames</title>
+</head>
+<frameset cols="200, *, 200">
+    <frame src="pagina2.html" noresize frameborder="1">
+    <frameset rows="70,*">
+        <frame src="pagina3.html" noresize frameborder="1">
+        <frame src="pagina4.html" noresize frameborder="1" name="ventanadinamica">
+    </frameset>
+    
+        <noframes>
+            <p>
+                EL NAVEGADOR NO SOPORTA FRAMES.
+            </p>
+        </noframes>
+
+</frameset>
+
+</html>

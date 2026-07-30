@@ -1,0 +1,682 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top" />
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy-950: #12203a;
+        --navy-800: #1d3557;
+        --navy-700: #2a4270;
+        --paper: #eef1f6;
+        --paper-card: #ffffff;
+        --gold: #c9932f;
+        --gold-soft: #f3e3c2;
+        --green: #2a9d68;
+        --amber: #d99a1b;
+        --red: #c0483f;
+        --ink: #1b2432;
+        --ink-soft: #5b6577;
+        --line: #dbe1ea;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Public Sans", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        min-height: 100%;
+      }
+      .topbar {
+        background: linear-gradient(135deg, var(--navy-950), var(--navy-700));
+        color: #fff;
+        padding: 28px 24px 34px;
+        position: relative;
+        overflow: hidden;
+      }
+      .topbar::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(201, 147, 47, 0.35),
+          transparent 70%
+        );
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .title {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: clamp(22px, 4vw, 30px);
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+      .subtitle {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #d7dded;
+        max-width: 640px;
+        line-height: 1.5;
+      }
+      .panel {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 26px 16px 60px;
+      }
+      .card {
+        background: var(--paper-card);
+        border-radius: 14px;
+        padding: 22px 20px;
+        box-shadow:
+          0 1px 3px rgba(18, 32, 58, 0.06),
+          0 8px 24px -12px rgba(18, 32, 58, 0.18);
+        margin-bottom: 18px;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy-800);
+        margin-bottom: 6px;
+      }
+      .field input[type="text"],
+      .field textarea,
+      .field select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        color: var(--ink);
+        background: #fbfcfe;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        outline: 2px solid var(--gold);
+        outline-offset: 1px;
+        border-color: var(--gold);
+      }
+      .field textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .row3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 560px) {
+        .row3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .learning-head {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 22px 0 10px;
+      }
+      .learning-head .tag {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--navy-800);
+      }
+      .learning-head .rule {
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .criterio {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 14px 12px;
+        margin-bottom: 12px;
+      }
+      .criterio-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--ink);
+        margin: 0 0 3px;
+      }
+      .criterio-desc {
+        font-size: 13px;
+        color: var(--ink-soft);
+        line-height: 1.45;
+        margin: 0 0 12px;
+      }
+      .scale {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      @media (max-width: 560px) {
+        .scale {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .scale label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 9px 6px;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s ease;
+      }
+      .scale input {
+        accent-color: var(--navy-800);
+        margin: 0;
+      }
+      .scale label:has(input:checked) {
+        border-color: var(--navy-800);
+        background: var(--navy-800);
+        color: #fff;
+      }
+      .scale .num {
+        font-family: "Fraunces", serif;
+        font-size: 15px;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        font-size: 12px;
+        color: var(--ink-soft);
+        background: #f6f8fb;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+      }
+      .legend b {
+        color: var(--navy-800);
+      }
+
+      .progress-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: var(--paper);
+        padding: 10px 0 4px;
+      }
+      .progress-bar {
+        height: 6px;
+        background: var(--line);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--navy-800));
+        width: 0%;
+        transition: width 0.25s ease;
+      }
+      .progress-label {
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin: 6px 2px 0;
+        text-align: right;
+      }
+
+      .btn {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 15px;
+        font-family: "Public Sans", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        background: var(--navy-800);
+        color: #fff;
+        transition:
+          transform 0.1s ease,
+          background 0.15s ease;
+      }
+      .btn:disabled {
+        background: #a9b2c3;
+        cursor: not-allowed;
+      }
+      .btn:not(:disabled):active {
+        transform: scale(0.99);
+      }
+
+      .error-msg {
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 600;
+        margin: -6px 0 14px;
+      }
+
+      .result-badge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 26px 16px;
+      }
+      .badge-circle {
+        width: 118px;
+        height: 118px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 34px;
+        color: #fff;
+        box-shadow: 0 10px 24px -8px rgba(18, 32, 58, 0.35);
+      }
+      .badge-level {
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .badge-name {
+        font-size: 13px;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+      .small-note {
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 10px;
+        line-height: 1.5;
+        text-align: center;
+      }
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--line);
+        border-top-color: var(--navy-800);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <p class="eyebrow">Colegio Técnico San Cristóbal Sur · IED</p>
+      <h1 class="title">Autoevaluación del estudiante</h1>
+      <p class="subtitle">
+        Diligencia tu autoevaluación del periodo académico. Al enviarla, tu
+        resultado se calcula automáticamente y se guarda para tu docente.
+      </p>
+    </div>
+
+    <div class="panel" id="panel"></div>
+
+    <script>
+      const CRITERIOS = [
+        {
+          grupo: "Aprender a ser",
+          nombre: "Puntualidad",
+          desc: "Asisto puntualmente a todas mis actividades académicas cumpliendo con el uniforme y actividades en los tiempos establecidos.",
+        },
+        {
+          grupo: "Aprender a ser",
+          nombre: "Participación",
+          desc: "Participo en el desarrollo de las clases, aportando ideas útiles o comentarios acertados.",
+        },
+        {
+          grupo: "Aprender a ser",
+          nombre: "Responsabilidad",
+          desc: "Cumplo con mis deberes como estudiante y sigo las normas establecidas en la institución.",
+        },
+        {
+          grupo: "Aprender a ser",
+          nombre: "Respeto",
+          desc: "Tengo actitudes de respeto hacia toda la comunidad educativa y cuido todos los elementos del colegio.",
+        },
+        {
+          grupo: "Aprender a conocer",
+          nombre: "Comprensión de conceptos propios",
+          desc: "Manejo de forma coherente la información y conceptos básicos de la asignatura en el desarrollo de las actividades académicas propuestas.",
+        },
+        {
+          grupo: "Aprender a conocer",
+          nombre: "Resolución de problemas",
+          desc: "Aplico e implemento lo aprendido en clase para solucionar problemas de mi vida cotidiana.",
+        },
+        {
+          grupo: "Aprender a conocer",
+          nombre: "Transversalidad",
+          desc: "Reconozco la importancia de los aprendizajes desarrollados y las estrategias o instrumentos que me brinda el maestro para articularlos con otras asignaturas.",
+        },
+        {
+          grupo: "Aprender a hacer",
+          nombre: "Creatividad e innovación",
+          desc: "Demuestro creatividad y/o recursividad en el desarrollo de las actividades propuestas en las clases.",
+        },
+        {
+          grupo: "Aprender a hacer",
+          nombre: "Trabajo en equipo",
+          desc: "Colaboro en el desarrollo de las actividades grupales académicas y lúdicas con ideas y conocimientos útiles.",
+        },
+        {
+          grupo: "Aprender a hacer",
+          nombre: "Calidad de las actividades",
+          desc: "Desarrollo las actividades de clase así como las adicionales con esfuerzo y dedicación para mejorar la comprensión de mi aprendizaje.",
+        },
+      ];
+      const ESCALA = [
+        { valor: 5, etiqueta: "Siempre" },
+        { valor: 4, etiqueta: "Casi siempre" },
+        { valor: 3, etiqueta: "Algunas veces" },
+        { valor: 2, etiqueta: "Ninguna vez" },
+      ];
+
+      const state = {
+        nombre: "",
+        documento: "",
+        curso: "",
+        asignatura: "",
+        respuestas: Array(CRITERIOS.length).fill(null),
+        aspectosPositivos: "",
+        aspectosMejorar: "",
+        validationError: "",
+        enviando: false,
+        resultado: null, // { promedio, nivel }
+        errorEnvio: "",
+      };
+
+      const NIVEL_COLOR = {
+        Superior: "var(--green)",
+        Alto: "#3d8bd6",
+        Básico: "var(--amber)",
+        Bajo: "var(--red)",
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str).replaceAll('"', "&quot;");
+      }
+
+      function render() {
+        const panel = document.getElementById("panel");
+
+        if (state.resultado) {
+          const color = NIVEL_COLOR[state.resultado.nivel] || "var(--navy-800)";
+          panel.innerHTML = `
+      <div class="card result-badge">
+        <div class="badge-circle" style="background:${color}">${state.resultado.promedio.toFixed(1)}</div>
+        <div class="badge-level" style="color:${color}">${escapeHtml(state.resultado.nivel)}</div>
+        <div class="badge-name"><b>${escapeHtml(state.nombre)}</b> · ${escapeHtml(state.curso)} · doc. ${escapeHtml(state.documento)}</div>
+        <div class="badge-name">${escapeHtml(state.asignatura)}</div>
+        <p class="small-note">Tu autoevaluación quedó guardada. No se puede volver a enviar para esta asignatura en este periodo con el mismo número de identificación.</p>
+      </div>
+    `;
+          return;
+        }
+
+        const respondidos = state.respuestas.filter((v) => v !== null).length;
+        const total = CRITERIOS.length;
+        const pct = Math.round((respondidos / total) * 100);
+
+        let gruposHtml = "";
+        let lastGroup = null;
+        CRITERIOS.forEach((c, i) => {
+          if (c.grupo !== lastGroup) {
+            gruposHtml += `<div class="learning-head"><span class="tag">${c.grupo}</span><span class="rule"></span></div>`;
+            lastGroup = c.grupo;
+          }
+          gruposHtml += `
+      <div class="criterio">
+        <p class="criterio-title">${i + 1}. ${escapeHtml(c.nombre)}</p>
+        <p class="criterio-desc">${escapeHtml(c.desc)}</p>
+        <div class="scale">
+          ${ESCALA.map(
+            (e) => `
+            <label>
+              <input type="radio" name="crit-${i}" value="${e.valor}" ${state.respuestas[i] === e.valor ? "checked" : ""}>
+              <span class="num">${e.valor}</span>
+              <span>${e.etiqueta}</span>
+            </label>
+          `,
+          ).join("")}
+        </div>
+      </div>
+    `;
+        });
+
+        panel.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <p class="progress-label">${respondidos} de ${total} criterios respondidos</p>
+    </div>
+
+    <div class="card">
+      <div class="row3">
+        <div class="field">
+          <label for="in-nombre">Nombre completo</label>
+          <input type="text" id="in-nombre" value="${escapeAttr(state.nombre)}" style="text-transform: uppercase" placeholder="Ej: María Fernanda Rojas Peña">
+        </div>
+        <div class="field">
+          <label for="in-doc">Número de identificación</label>
+          <input type="text" id="in-doc" inputmode="numeric" value="${escapeAttr(state.documento)}" placeholder="Ej: 1013456789">
+        </div>
+      </div>
+<div class="field" style="margin-bottom:0">
+  <label for="in-curso">Curso</label>
+  <select name="in-curso" id="in-curso">
+    <option value="" ${!state.curso ? "selected" : ""} disabled>Selecciona un curso...</option>
+    ${[
+      "1001",
+      "1002",
+      "1003",
+      "1004",
+      "1005",
+      "1101",
+      "1102",
+      "1103",
+      "1104",
+      "1105",
+    ]
+      .map(
+        (c) =>
+          `<option value="${c}" ${state.curso === c ? "selected" : ""}>${c}</option>`,
+      )
+      .join("")}
+  </select>
+</div>
+    </div>
+
+<div class="card">
+  <div class="field" style="margin-bottom:0">
+    <label for="in-asig">Asignatura</label>
+    <select name="in-asig" id="in-asig">
+      <option value="" ${!state.asignatura ? "selected" : ""} disabled>Selecciona una asignatura...</option>
+      ${[
+        "PROGRAMACION",
+        "SISTEMAS",
+        "MULTIMEDIA",
+        "EMPRENDIMIENTO",
+        "PROYECTOS ELECTRONICOS",
+      ]
+        .map(
+          (a) =>
+            `<option value="${a}" ${state.asignatura === a ? "selected" : ""}>${a}</option>`,
+        )
+        .join("")}
+    </select>
+  </div>
+</div>
+
+    <div class="legend">
+      <span><b>5</b> = Siempre</span>
+      <span><b>4</b> = Casi siempre</span>
+      <span><b>3</b> = Algunas veces</span>
+      <span><b>2</b> = Ninguna vez</span>
+    </div>
+
+    <div class="card">${gruposHtml}</div>
+
+    <div class="card">
+      <div class="field">
+        <label for="in-pos">¿Cuáles fueron los aspectos positivos de tu trabajo durante el periodo académico?</label>
+        <textarea id="in-pos" placeholder="Escribe aquí...">${escapeHtml(state.aspectosPositivos)}</textarea>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="in-mej">¿Cuáles son los aspectos para mejorar en el próximo periodo académico?</label>
+        <textarea id="in-mej" placeholder="Escribe aquí...">${escapeHtml(state.aspectosMejorar)}</textarea>
+      </div>
+    </div>
+
+    ${state.validationError ? `<p class="error-msg">${escapeHtml(state.validationError)}</p>` : ""}
+    <button class="btn" id="btn-enviar" ${state.enviando ? "disabled" : ""}>
+      ${state.enviando ? '<span class="spinner"></span>Enviando…' : "Calcular y enviar mi autoevaluación"}
+    </button>
+  `;
+
+        document
+          .getElementById("in-nombre")
+          .addEventListener("input", (e) => (state.nombre = e.target.value));
+        document
+          .getElementById("in-doc")
+          .addEventListener("input", (e) => (state.documento = e.target.value));
+        document
+          .getElementById("in-curso")
+          .addEventListener("change", (e) => (state.curso = e.target.value));
+        document
+          .getElementById("in-asig")
+          .addEventListener(
+            "change",
+            (e) => (state.asignatura = e.target.value),
+          );
+        document
+          .getElementById("in-pos")
+          .addEventListener(
+            "input",
+            (e) => (state.aspectosPositivos = e.target.value),
+          );
+        document
+          .getElementById("in-mej")
+          .addEventListener(
+            "input",
+            (e) => (state.aspectosMejorar = e.target.value),
+          );
+        CRITERIOS.forEach((c, i) => {
+          document.querySelectorAll(`input[name="crit-${i}"]`).forEach((r) => {
+            r.addEventListener("change", (e) => {
+              state.respuestas[i] = Number(e.target.value);
+              render();
+            });
+          });
+        });
+        document
+          .getElementById("btn-enviar")
+          .addEventListener("click", onSubmit);
+      }
+
+      function onSubmit() {
+        if (
+          !state.nombre.trim() ||
+          !state.documento.trim() ||
+          !state.curso.trim() ||
+          !state.asignatura.trim()
+        ) {
+          state.validationError =
+            "Completa nombre completo, número de identificación, curso y asignatura.";
+          render();
+          return;
+        }
+        if (state.respuestas.some((v) => v === null)) {
+          state.validationError =
+            "Responde los 10 criterios antes de continuar.";
+          render();
+          return;
+        }
+        if (!state.aspectosPositivos.trim() || !state.aspectosMejorar.trim()) {
+          state.validationError =
+            "Responde las dos preguntas finales sobre aspectos positivos y para mejorar.";
+          render();
+          return;
+        }
+        state.validationError = "";
+        state.enviando = true;
+        render();
+
+        const payload = {
+          nombre: state.nombre.trim(),
+          documento: state.documento.trim(),
+          curso: state.curso.trim(),
+          asignatura: state.asignatura.trim(),
+          respuestas: state.respuestas.slice(),
+          aspectosPositivos: state.aspectosPositivos.trim(),
+          aspectosMejorar: state.aspectosMejorar.trim(),
+        };
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            state.enviando = false;
+            state.resultado = res; // { promedio, nivel }
+            render();
+          })
+          .withFailureHandler(function (err) {
+            state.enviando = false;
+            state.validationError =
+              err && err.message
+                ? err.message
+                : "No se pudo enviar. Intenta de nuevo.";
+            render();
+          })
+          .enviarAutoevaluacion(payload);
+      }
+
+      render();
+    </script>
+  </body>
+</html>
